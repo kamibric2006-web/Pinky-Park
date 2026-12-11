@@ -1,0 +1,6 @@
+{
+  "watch": ["server.js", "src", "../frontend/views"],
+  "ext": "js,json,pug",
+  "ignore": ["../frontend/public"],
+  "delay": 300
+}

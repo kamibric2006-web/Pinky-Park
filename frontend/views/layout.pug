@@ -1,0 +1,24 @@
+- const direccionParqueadero = parq && parq.direccion ? parq.direccion : 'Cra. 18, Calle 17 #11-17, Envigado'
+- const mapaEmbedParqueadero = 'https://www.google.com/maps?q=' + encodeURIComponent(direccionParqueadero) + '&output=embed'
+doctype html
+html(lang="es")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title #{titulo} · Pinky Park
+    meta(name="description" content="Pinky Park: parqueadero exclusivo para mujeres. Seguro, iluminado y monitoreado para autos, camionetas y motos.")
+    link(rel="icon" href="/img/favicon.png" type="image/png")
+    link(rel="stylesheet" href="/css/styles.css")
+  body(data-rol=(usuario ? usuario.rol : '') class=(pagina === 'panel' ? 'es-panel' : ''))
+    if !['panel', 'cambiar-contrasena'].includes(pagina)
+      include includes/navbar
+    if usuario && usuario.rol === 'clienta' && puede('activar_alerta_panico') && !['panel', 'cambiar-contrasena'].includes(pagina)
+      .panico-global
+        button.btn.btn--panico(type="button" data-panico-sitio) Enviar alerta de ayuda
+        p.msg(role="status" aria-live="polite")
+    main
+      block content
+    if !['panel', 'cambiar-contrasena'].includes(pagina)
+      include includes/footer
+    script(src="/js/main.js")
+    block scripts

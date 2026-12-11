@@ -1,0 +1,24 @@
+extends layout
+
+block content
+  section.auth-pagina
+    .auth-tarjeta.auth-tarjeta--login
+      img.auth-logo(src="/img/logo.png" alt="Logo Pinky Park")
+      h1 Iniciar sesión
+      form.formulario(data-api="/api/auth/login" data-redirect="/panel")
+        label.campo
+          span.campo__etq Número de documento:
+          .campo__caja
+            span.campo__icono.ic-id
+            input(type="text" name="documento" inputmode="numeric" maxlength="20" required autocomplete="username")
+        label.campo
+          span.campo__etq Contraseña:
+          .campo__caja
+            span.campo__icono.ic-lock
+            input(type="password" name="contrasena" maxlength="72" required autocomplete="current-password")
+            button.campo__ver(type="button" data-ver-clave aria-label="Mostrar u ocultar contraseña")
+        button.btn.btn--pill(type="submit") Iniciar sesión
+        p.msg(role="status")
+      p.auth-enlace #[a(href="/recuperar-contrasena") ¿Olvidaste tu contraseña?]
+      p.auth-enlace ¿Eres clienta? #[a(href="/registro") Crea tu cuenta.]
+      p.auth-sub Las cuentas del personal deben ser creadas por la administración.

@@ -1,0 +1,593 @@
+extends layout
+
+mixin msg
+  p.msg(role="status")
+
+mixin modal(id, titulo)
+  .modal(id=id role="dialog" aria-modal="true" aria-labelledby=(id + '-titulo') hidden)
+    .modal__fondo(data-modal-cerrar)
+    .modal__caja
+      button.modal__cerrar(type="button" data-modal-cerrar aria-label="Cerrar ventana") ✕
+      h2.modal__titulo(id=(id + '-titulo'))= titulo
+      block
+
+block content
+  - const rol = usuario.rol
+  - const personal = rol !== 'clienta'
+  - const rolVisible = { administradora: 'Administradora', operadora: 'Operadora', clienta: 'Clientas' }[rol] || rol
+  section.panel-shell(
+    data-user-id=usuario.id
+    data-manage-users=(rol === 'administradora' || puede('gestionar_clientas'))
+    data-can-verify=(rol === 'administradora' || puede('verificar_identidad'))
+    data-can-view-cells=(rol === 'administradora' || puede('ver_celdas_reservas'))
+  )
+    aside.sidebar
+      a.sidebar__brand(href="/panel" aria-label="Pinky Park, panel")
+        img(src="/img/logo.png" alt="Logo Pinky Park")
+      .sidebar__user
+        span.sidebar__avatar(aria-hidden="true")= usuario.nombre.charAt(0).toUpperCase()
+        div
+          strong= usuario.nombre.split(' ')[0]
+          small= rolVisible
+      nav.tabs#tabs(role="tablist" aria-label="Navegación del panel")
+        if rol === 'administradora' || puede('ver_celdas_reservas')
+          button.tab.activo(data-tab="celdas") Celdas
+        if !personal
+          button.tab(data-tab="agendar") Agendar
+          button.tab(data-tab="vehiculos") Mis vehículos
+          button.tab(data-tab="seguridad") Mi seguridad
+          button.tab(data-tab="datos") Mis datos
+        else
+          if puede('ver_celdas_reservas')
+            button.tab(data-tab="reservas") Reservas
+          if puede('registrar_ingreso_salida')
+            .accesos-menu
+              button.tab.accesos-menu__toggle(type="button" data-tab="accesos" data-accesos-toggle aria-expanded="false" aria-controls="submenu-accesos")
+                | Entradas y salidas
+                span.accesos-menu__flecha(aria-hidden="true")
+              .accesos-menu__submenu#submenu-accesos(aria-hidden="true" inert)
+                if puede('registrar_ingreso_salida')
+                  button.accesos-menu__opcion(type="button" data-modal-abrir="modalEntrada" data-acceso-abrir) Entrada
+                button.accesos-menu__opcion(type="button" data-modal-abrir="modalSalida" data-acceso-abrir) Salida
+          if puede('gestionar_vehiculos')
+            button.tab(data-tab="vehiculos") Vehículos
+          if rol === 'administradora' || puede('gestionar_clientas')
+            button.tab(data-tab="clientas") Clientas
+          if rol === 'administradora' || puede('gestionar_roles_permisos')
+            button.tab(data-tab="roles") Roles y permisos
+          if puede('atender_alertas')
+            button.tab(data-tab="alertas") Alertas
+          if puede('gestionar_incidentes')
+            button.tab(data-tab="incidencias") Incidencias
+          button.tab(class={activo: rol !== 'administradora' && !puede('ver_celdas_reservas')} data-tab="pico") Pico y placa
+          if personal && puede('ver_reportes')
+            button.tab(data-tab="resumen") Resumen
+            button.tab(data-tab="reportes") Reportes
+        button.tab(data-tab="notificaciones") Notificaciones
+      .sidebar__pie
+        a.btn.btn--primary.sidebar__web(href="/") Ir al sitio web
+        button#btnSalir.sidebar__salir(type="button") Cerrar sesión
+
+    .panel-main
+      header.panel-main__head
+        h1 Hola, #{usuario.nombre.split(' ')[0]}
+        p.nota Perfil: #[strong= rolVisible]
+      #avisoVerif.aviso(hidden) Tu identidad aún no ha sido verificada. Acércate al parqueadero con tu documento para poder agendar celdas.
+      if !personal
+        #avisoTiempoReserva.aviso.aviso--tiempo(role="alert" aria-live="assertive" hidden)
+        .panico-global
+          button.btn.btn--panico(type="button" data-accion="panico") Enviar alerta de ayuda
+          p.msg(role="status" aria-live="polite")
+
+      //- ---------- CELDAS (todas) ----------
+      section.tabpanel#tab-celdas(class={activo: rol === 'administradora' || puede('ver_celdas_reservas')} hidden=!(rol === 'administradora' || puede('ver_celdas_reservas')))
+        .panel-barra
+          h2 Celdas del parqueadero
+          if rol === 'administradora'
+            button.btn.btn--primary(type="button" data-accion="crear-celda") ＋ Registrar celda
+        .celdas-resumen
+          .celdas-resumen__encabezado
+            strong Ocupación actual
+            span#celdasOcupadasTotal.nota Cargando celdas…
+          #barraOcupacionCeldas.celdas-resumen__barra(role="img" aria-label="Ocupación actual por estado")
+          .celdas-resumen__leyenda(aria-label="Disponibilidad por estado")
+            span.punto.punto--disponible Disponible #[strong#conteoDisponible 0]
+            span.punto.punto--ocupado Ocupada #[strong#conteoOcupado 0]
+            span.punto.punto--reservado Reservada #[strong#conteoReservado 0]
+            span.punto.punto--mantenimiento Mantenimiento #[strong#conteoMantenimiento 0]
+        p#estadoCeldas.msg(role="status" aria-live="polite")
+        .filtros-celdas
+          .filtros-celdas__grupo
+            h3 Estado
+            #filtrosEstado.celdas-chips(role="group" aria-label="Filtrar celdas por estado")
+          .filtros-celdas__grupo
+            h3 Zona
+            #filtrosZona.celdas-chips(role="group" aria-label="Filtrar celdas por zona")
+          .filtros-celdas__piso
+            label(for="fPiso") Piso
+              select#fPiso(aria-label="Filtrar por piso")
+                option(value="") Todos
+                each piso in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                  option(value=piso) Piso #{piso}
+        if personal
+          p.nota.celdas-nota #[strong Activa:] disponible, ocupada o reservada · #[strong Inactiva:] en mantenimiento.
+        #celdas.celdas
+        if rol === 'administradora'
+          +modal('modalCelda', 'Registrar celda')
+            p.modal__intro Registra los datos y la ubicación de la celda.
+            form#formCelda.form(data-api="/api/espacios" data-reload="celdas")
+              label Código
+                input(type="text" name="codigo" maxlength="10" required)
+              label Tipo
+                select(name="tipo" required)
+                  option(value="auto") Auto
+                  option(value="moto") Moto
+                  option(value="bicicleta") Bicicleta
+              label Zona
+                select(name="zona" required)
+                  option(value="general") General
+                  option(value="cerca_entrada") Cerca de la entrada
+                  option(value="techado") Techado
+                  option(value="embarazadas_movilidad") Embarazadas / movilidad reducida
+              label Piso
+                input(type="number" name="piso" min="1" max="10" step="1" value="1" required)
+              label Nivel
+                input(type="text" name="nivel" maxlength="20" value="Nivel 1" required)
+              button.btn.btn--primary(type="submit") Crear celda
+              +msg
+        +modal('modalDetalleCelda', 'Detalle de la celda')
+          dl.celda-detalle
+            div
+              dt Código
+              dd#detalleCeldaCodigo
+            div
+              dt Tipo
+              dd#detalleCeldaTipo
+            div
+              dt Zona
+              dd#detalleCeldaZona
+            div
+              dt Piso
+              dd#detalleCeldaPiso
+            div
+              dt Nivel
+              dd#detalleCeldaNivel
+            div
+              dt Estado
+              dd#detalleCeldaEstado
+          if rol === 'clienta'
+            button#btnAgendarCelda.btn.btn--primary(type="button" data-accion="agendar-celda" hidden) Agendar esta celda
+          if rol === 'administradora'
+            .celda-detalle__acciones
+              button#btnEditarCeldaDetalle.btn.btn--outline(type="button" data-accion="editar-celda") Editar celda
+              button#btnEstadoCeldaDetalle.btn.btn--outline(type="button" data-accion="cambiar-estado-celda") Cambiar estado
+              p#estadoCeldaDetalle.msg(role="status" aria-live="polite")
+
+      if !personal
+        //- ---------- CLIENTA ----------
+        section.tabpanel#tab-agendar
+          .dos-col
+            form.form(data-api="/api/reservas" data-reload="reservas")
+              h2 Agendar una celda
+              label Celda disponible
+                select#selCelda(name="espacio_id" required)
+              label Fecha y hora de llegada
+                input(type="datetime-local" name="fecha_reserva" required)
+              button.btn.btn--primary(type="submit") Reservar
+              +msg
+            div
+              h2 Mis reservas
+              #t-reservas
+        section.tabpanel#tab-vehiculos
+          .panel-barra
+            h2 Mis vehículos
+            button.btn.btn--primary(type="button" data-modal-abrir="modalVehiculo") Registrar vehículo
+          #t-vehiculos.pv-vehiculos-lista
+          +modal('modalVehiculo', 'Registrar vehículo')
+            form.form(data-api="/api/vehiculos" data-reload="vehiculos")
+              include includes/campos-vehiculo
+              button.btn.btn--primary(type="submit") Guardar vehículo
+              +msg
+        section.tabpanel#tab-seguridad
+          .dos-col
+            div
+              h2 Solicitar acompañamiento
+              p.nota Una operadora te acompaña.
+              .acciones
+                button.btn.btn--primary(type="button" data-accion="acomp-pedir" data-destino="hacia_vehiculo") Hasta mi vehículo
+                button.btn.btn--outline(type="button" data-accion="acomp-pedir" data-destino="hacia_salida") Hasta la salida
+              p#msgAcomp.msg(role="status")
+              h3 Mis solicitudes
+              #t-acomp
+            div
+              form.form(data-api="/api/contactos-emergencia" data-reload="contactos")
+                h2 Contactos de emergencia
+                label Nombre
+                  input(type="text" name="nombre" minlength="2" maxlength="50" required)
+                label Teléfono
+                  input(type="tel" name="telefono" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" required)
+                label Parentesco
+                  input(type="text" name="parentesco" maxlength="40")
+                button.btn.btn--primary(type="submit") Guardar contacto
+                +msg
+              #t-contactos
+          .dos-col(style="margin-top:2rem")
+            form.form(data-api="/api/incidentes" data-reload="incidencias")
+              h2 Reportar un incidente
+              label Tipo
+                select(name="tipo")
+                  option(value="acoso") Acoso
+                  option(value="robo") Robo
+                  option(value="dano_vehiculo") Daño a mi vehículo
+                  option(value="intento_ingreso_no_autorizado") Ingreso no autorizado
+                  option(value="otro") Otro
+              label Gravedad
+                select(name="severidad")
+                  option(value="baja") Baja
+                  option(value="media" selected) Media
+                  option(value="alta") Alta
+              label Descripción
+                textarea(name="descripcion" rows="3" required)
+              button.btn.btn--primary(type="submit") Enviar reporte
+              +msg
+            div
+              h2 Mis reportes
+              #t-incidencias
+        section.tabpanel#tab-datos
+          form.form.form--ancho(data-api="/api/usuarios/perfil/mis-datos" data-method="PUT")
+            h2 Actualizar mis datos
+            label Nombre completo
+              input(type="text" name="nombre" value=usuario.nombre minlength="2" maxlength="50")
+            label Correo electrónico
+              input(type="email" name="correo" minlength="5" maxlength="80")
+            label Teléfono
+              input(type="tel" name="telefono" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10")
+            label Foto (opcional)
+              input(type="file" accept="image/jpeg,image/png,image/webp" data-foto-upload)
+            small JPG, PNG o WebP; máximo 2 MB.
+            input(type="hidden" name="foto" value=(usuario.foto || ''))
+            small Al guardar, la administración recibe una notificación.
+            button.btn.btn--primary(type="submit") Guardar cambios
+            +msg
+      else
+        //- ---------- PERSONAL ----------
+        section.tabpanel#tab-reservas
+          h2 Reservas
+          #t-reservas
+        if puede('registrar_ingreso_salida')
+          section.tabpanel#tab-accesos
+            section.acceso-seguimiento(aria-labelledby="tituloSeguimientoAcceso")
+              h2#tituloSeguimientoAcceso Seguimiento por placa
+              form#formConsultarAcceso.acceso-consulta
+                label(for="placaSeguimiento") Placa
+                  input#placaSeguimiento(type="text" maxlength="10" autocomplete="off" required aria-label="Placa para consultar el acceso")
+                button.btn.btn--primary(type="submit" aria-label="Consultar placa y estado del acceso") Consultar placa
+              p#estadoVerificacion.msg(role="status" aria-live="polite")
+              ol#accesoTimeline.acceso-timeline(aria-label="Etapas del ingreso y salida")
+                li.acceso-timeline__paso.activo(data-paso="entrada" aria-current="step")
+                  span.acceso-timeline__numero 1
+                  span.acceso-timeline__nombre Entrada
+                li.acceso-timeline__paso(data-paso="permanencia")
+                  span.acceso-timeline__numero 2
+                  span.acceso-timeline__nombre Permanencia
+                li.acceso-timeline__paso(data-paso="tarifa")
+                  span.acceso-timeline__numero 3
+                  span.acceso-timeline__nombre Cálculo de tarifa
+                li.acceso-timeline__paso(data-paso="salida")
+                  span.acceso-timeline__numero 4
+                  span.acceso-timeline__nombre Salida
+              .acceso-seguimiento__acciones
+                if puede('registrar_ingreso_salida')
+                  button#btnEntradaConsultada.btn.btn--primary(type="button" data-modal-abrir="modalEntrada" data-acceso-abrir hidden) Registrar entrada
+                button#btnSalidaConsultada.btn.btn--outline(type="button" data-modal-abrir="modalSalida" data-acceso-abrir hidden) Registrar salida
+            section.accesos-actuales(aria-labelledby="tituloVehiculosDentro")
+              .panel-barra
+                h2#tituloVehiculosDentro Vehículos dentro del parqueadero
+              #t-accesos.accesos-lista
+            if puede('registrar_ingreso_salida')
+              +modal('modalEntrada', 'Registrar entrada')
+                form#formEntrada.form.form--vertical(data-api="/api/accesos/entrada" data-reload="accesos")
+                  label(for="placaEntrada") Placa
+                    input#placaEntrada(type="text" name="placa" required maxlength="10" style="text-transform:uppercase")
+                  label(for="puertaEntrada") Puerta de acceso
+                    input#puertaEntrada(type="text" name="puerta" value="Principal")
+                  button.btn.btn--primary(type="submit") Registrar entrada
+                  +msg
+            +modal('modalSalida', 'Registrar salida')
+              form#formSalida.form.form--vertical(data-api="/api/accesos/salida" data-reload="accesos")
+                label(for="placaSalida") Placa
+                  input#placaSalida(type="text" name="placa" required maxlength="10" style="text-transform:uppercase")
+                label(for="puertaSalida") Puerta de salida
+                  input#puertaSalida(type="text" name="puerta" value="Principal")
+                label.check
+                  input(type="checkbox" name="tarifa_plana" value="1")
+                  | Convenio/evento (tarifa plana)
+                section#estimacionSalida.estimacion-tarifa(aria-labelledby="tituloEstimacionSalida" hidden)
+                  h3#tituloEstimacionSalida Estimación de tarifa
+                  dl.estimacion-tarifa__detalle
+                    div
+                      dt Permanencia
+                      dd#estimacionTiempo.estimacion-tarifa__cifra —
+                    div
+                      dt Tarifa aplicada
+                      dd#tarifaAplicada —
+                  p.estimacion-tarifa__total
+                    span Importe estimado
+                    strong#importeEstimado.estimacion-tarifa__cifra —
+                  p#notaEstimacionSalida.estimacion-tarifa__nota(role="status" aria-live="polite")
+                button.btn.btn--primary(type="submit") Registrar salida
+                +msg
+        section.tabpanel#tab-vehiculos
+          .panel-barra
+            h2 Vehículos registrados
+            button.btn.btn--primary(type="button" data-modal-abrir="modalVehiculo") Registrar vehículo
+          #t-vehiculos.pv-vehiculos-lista
+          +modal('modalVehiculo', 'Registrar vehículo')
+            form.form(data-api="/api/vehiculos" data-reload="vehiculos")
+              include includes/campos-vehiculo
+              label ID de la clienta propietaria
+                input(type="number" name="usuario_id" min="1" required)
+              button.btn.btn--primary(type="submit") Guardar vehículo
+              +msg
+        if rol === 'administradora' || puede('gestionar_clientas')
+          section.tabpanel#tab-clientas
+            .panel-barra
+              h2 Clientas y personal
+              button.btn.btn--primary(type="button" data-modal-abrir="modalClienta") ＋ Registrar cuenta
+            .cuentas-filtros
+              .cuentas-filtros__grupo
+                strong Rol
+                .cuentas-chips(role="group" aria-label="Filtrar cuentas por rol")
+                  button.cuenta-filtro.activo(type="button" data-filtro-cuenta="rol" data-valor="" aria-pressed="true") Todas
+                  button.cuenta-filtro(type="button" data-filtro-cuenta="rol" data-valor="clienta" aria-pressed="false") Clientas
+                  button.cuenta-filtro(type="button" data-filtro-cuenta="rol" data-valor="operadora" aria-pressed="false") Operadoras
+                  button.cuenta-filtro(type="button" data-filtro-cuenta="rol" data-valor="administradora" aria-pressed="false") Administradoras
+              .cuentas-filtros__grupo
+                strong Estado
+                .cuentas-chips(role="group" aria-label="Filtrar cuentas por estado")
+                  button.cuenta-filtro.activo(type="button" data-filtro-cuenta="estado" data-valor="" aria-pressed="true") Todos
+                  button.cuenta-filtro(type="button" data-filtro-cuenta="estado" data-valor="activo" aria-pressed="false") Activas
+                  button.cuenta-filtro(type="button" data-filtro-cuenta="estado" data-valor="inactivo" aria-pressed="false") Inactivas
+                  button.cuenta-filtro(type="button" data-filtro-cuenta="estado" data-valor="suspendido" aria-pressed="false") Suspendidas
+              .cuentas-filtros__grupo
+                strong Verificación
+                .cuentas-chips(role="group" aria-label="Filtrar cuentas por verificación")
+                  button.cuenta-filtro.activo(type="button" data-filtro-cuenta="verificacion" data-valor="" aria-pressed="true") Todas
+                  button.cuenta-filtro(type="button" data-filtro-cuenta="verificacion" data-valor="verificada" aria-pressed="false") Verificadas
+                  button.cuenta-filtro(type="button" data-filtro-cuenta="verificacion" data-valor="pendiente" aria-pressed="false") Pendientes
+              label.cuentas-filtros__buscar(for="buscarCuenta") Buscar cuenta
+                input#buscarCuenta(type="search" placeholder="Nombre, documento o correo")
+            p#estadoCuentas.msg(role="status" aria-live="polite")
+            #t-clientas.cuentas-list
+            +modal('modalClienta', 'Registrar nueva cuenta')
+              p.modal__intro Completa los datos para crear una cuenta y asignar su tipo de acceso.
+              form.form(data-api="/api/usuarios" data-reload="clientas")
+                label Tipo de documento
+                  select(name="tipo_documento")
+                    option(value="CC") CC
+                    option(value="CE") CE
+                    option(value="PAS") PAS
+                label Número de documento
+                  input(type="text" name="documento" maxlength="15" required)
+                label Nombre completo
+                  input(type="text" name="nombre" minlength="2" maxlength="50" required)
+                label Teléfono
+                  input(type="tel" name="telefono" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" required)
+                label Correo electrónico
+                  input(type="email" name="correo" minlength="5" maxlength="80" required)
+                label Foto (opcional)
+                  input(type="file" accept="image/jpeg,image/png,image/webp" data-foto-upload)
+                small JPG, PNG o WebP; máximo 2 MB.
+                input(type="hidden" name="foto")
+                p.formulario__sep Contacto de emergencia (opcional, solo para clientas)
+                label Nombre del contacto
+                  input(type="text" name="contacto_nombre" minlength="2" maxlength="50")
+                label Teléfono del contacto
+                  input(type="tel" name="contacto_telefono" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10")
+                label Parentesco
+                  input(type="text" name="contacto_parentesco" maxlength="40")
+                label Rol
+                  select(name="rol" data-cuenta-rol required)
+                    option(value="clienta") Cliente
+                    if rol === 'administradora'
+                      option(value="operadora") Operadora
+                      option(value="administradora") Administradora
+                .cuenta-configuracion(data-cuenta-cargos hidden)
+                  strong Cargos de la operaria
+                  p.nota Selecciona uno o varios cargos. Puedes elegirlos todos para una función multifunción.
+                  button.btn.btn--outline.btn--sm(type="button" data-seleccionar-cargos) Seleccionar todos
+                  .cuenta-configuracion__opciones(data-cargos-opciones)
+                  input(type="hidden" name="cargos" value="[]")
+                details.cuenta-configuracion__permisos(data-cuenta-permisos hidden)
+                  summary Permisos de acceso
+                  p.nota Los permisos marcados se guardan para esta cuenta.
+                  .cuenta-configuracion__opciones(data-permisos-opciones)
+                input(type="hidden" name="permisos" value="[]")
+                label Contraseña
+                  input(type="password" name="contrasena" required minlength="12" maxlength="72" autocomplete="new-password" data-password-policy)
+                label Confirmar contraseña
+                  input(type="password" name="contrasena_confirmacion" required maxlength="72" autocomplete="new-password" data-password-confirmation)
+                small Usa al menos 12 caracteres, con mayúscula, minúscula, número y símbolo. Al registrar una clienta presencialmente, su identidad queda verificada.
+                button.btn.btn--primary(type="submit") Registrar cuenta
+                +msg
+            +modal('modalEditarCuenta', 'Editar cuenta')
+              form#formEditarCuenta.form(data-api="/api/usuarios/0" data-method="PUT" data-reload="clientas")
+                label Tipo de documento
+                  select(name="tipo_documento" required)
+                    option(value="CC") CC
+                    option(value="CE") CE
+                    option(value="PAS") PAS
+                label Número de documento
+                  input(type="text" name="documento" maxlength="15" required)
+                label Nombre completo
+                  input(type="text" name="nombre" minlength="2" maxlength="50" required)
+                label Teléfono
+                  input(type="tel" name="telefono" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" required)
+                label Correo electrónico
+                  input(type="email" name="correo" minlength="5" maxlength="80" required)
+                label Foto (opcional)
+                  input(type="file" accept="image/jpeg,image/png,image/webp" data-foto-upload)
+                small JPG, PNG o WebP; máximo 2 MB.
+                input(type="hidden" name="foto")
+                label Rol
+                  select(name="rol" data-cuenta-rol required)
+                    option(value="clienta") Cliente
+                    if rol === 'administradora'
+                      option(value="operadora") Operadora
+                      option(value="administradora") Administradora
+                .cuenta-configuracion(data-cuenta-cargos hidden)
+                  strong Cargos de la operaria
+                  p.nota Selecciona uno o varios cargos. Puedes elegirlos todos para una función multifunción.
+                  button.btn.btn--outline.btn--sm(type="button" data-seleccionar-cargos) Seleccionar todos
+                  .cuenta-configuracion__opciones(data-cargos-opciones)
+                  input(type="hidden" name="cargos" value="[]")
+                details.cuenta-configuracion__permisos(data-cuenta-permisos hidden)
+                  summary Permisos de acceso
+                  p.nota Los permisos marcados se guardan para esta cuenta.
+                  .cuenta-configuracion__opciones(data-permisos-opciones)
+                input(type="hidden" name="permisos" value="[]")
+                label Nueva contraseña (opcional)
+                  input(type="password" name="contrasena" minlength="12" maxlength="72" autocomplete="new-password" data-password-policy data-password-optional)
+                label Confirmar nueva contraseña
+                  input(type="password" name="contrasena_confirmacion" maxlength="72" autocomplete="new-password" data-password-confirmation)
+                small Deja la contraseña vacía si no deseas cambiarla. Si la cambias, usa 12 caracteres o más, con mayúscula, minúscula, número y símbolo.
+                button.btn.btn--primary(type="submit") Guardar cambios
+                +msg
+        if rol === 'administradora' || puede('gestionar_roles_permisos')
+          section.tabpanel#tab-roles
+            h2 Roles y permisos
+            p.aviso Los cambios se aplican en el próximo inicio de sesión.
+            .filtros.roles-filtro
+              label(for="buscarRol") Buscar rol o permiso
+              input#buscarRol(type="search" placeholder="Nombre del rol o permiso")
+            form.form.form--ancho(data-api="/api/roles" data-reload="roles")
+              h3 Crear rol
+              label Nombre
+                input(type="text" name="nombre" minlength="2" maxlength="50" required)
+              button.btn.btn--primary(type="submit") Crear rol
+              +msg
+            h3 Roles registrados
+            #t-roles-admin.roles-list
+            p#estadoPermisos.msg(role="status" aria-live="polite")
+            #t-roles.roles-list
+            details.permisos-catalogo
+              summary(aria-expanded="false") Catálogo y descripciones de permisos
+              p.nota Los nombres existentes identifican los permisos del sistema.
+              .dos-col.permisos-admin
+                form.form(data-api="/api/permisos" data-reload="roles")
+                  h3 Crear permiso
+                  label Nombre del permiso
+                    input(type="text" name="nombre" maxlength="100" required)
+                  label Descripción
+                    textarea(name="descripcion" rows="3" maxlength="255" required)
+                  button.btn.btn--primary(type="submit") Crear permiso
+                  +msg
+                #t-permisos.permisos-list
+        if puede('atender_alertas')
+          section.tabpanel#tab-alertas
+            h2 Alertas de seguridad
+            #t-alertas
+            h2(style="margin-top:2rem") Solicitudes de acompañamiento
+            #t-acomp
+        if puede('gestionar_incidentes')
+          section.tabpanel#tab-incidencias
+            h2 Incidencias
+            #t-incidencias
+        section.tabpanel#tab-pico(class={activo: rol !== 'administradora' && !puede('ver_celdas_reservas')})
+          .dos-col
+            form.form(data-api="/api/restricciones" data-reload="pico")
+              h2 Agregar pico y placa
+              label Día (0 = domingo … 6 = sábado)
+                input(type="number" name="dia_semana" min="0" max="6" required)
+              label Dígitos restringidos (ej. 1,2)
+                input(type="text" name="digitos" required pattern="\\d(,\\d)*")
+              label Descripción
+                input(type="text" name="descripcion")
+              button.btn.btn--primary(type="submit") Guardar
+              +msg
+            div
+              h2 Restricciones vigentes
+              #t-pico
+        if personal && puede('ver_reportes')
+          section.tabpanel#tab-resumen
+            .panel-barra
+              div
+                h2 Resumen de desempeño
+                p.nota Indicadores y actividad de hoy
+              button.btn.btn--outline#btnActualizarResumen(type="button" aria-label="Actualizar resumen de desempeño") Actualizar
+            p#estadoResumen.msg(role="status" aria-live="polite")
+            #resumenContenido(hidden)
+              .resumen-indicadores(aria-label="Indicadores del día")
+                .resumen-indicador
+                  strong#indicadorOcupacion 0/0
+                  span Celdas ocupadas / total
+                .resumen-indicador
+                  strong#indicadorEntradas 0
+                  span Entradas de hoy
+                .resumen-indicador
+                  strong#indicadorSalidas 0
+                  span Salidas de hoy
+                .resumen-indicador
+                  strong#indicadorDisponibles 0
+                  span Celdas disponibles
+              .resumen-ocupacion
+                .resumen-seccion__encabezado
+                  div
+                    h3 Ocupación del parqueadero
+                    p#resumenTextoOcupacion.nota Distribución actual de celdas
+                #barraOcupacion.resumen-ocupacion__barra(role="img" aria-label="Distribución de espacios por estado")
+                .resumen-ocupacion__leyenda(aria-label="Estados de las celdas")
+                  span.punto.punto--disponible Disponible
+                  span.punto.punto--ocupado Ocupado
+                  span.punto.punto--reservado Reservado
+                  span.punto.punto--mantenimiento Mantenimiento
+              .resumen-analitica
+                section.resumen-bloque.resumen-bloque--grafico
+                  h3 Horas pico
+                  p.nota Horas con más ingresos registrados
+                  #graficoHorasPico.resumen-grafico
+                section.resumen-bloque
+                  h3 Celdas más usadas
+                  #listaCeldasUsadas.resumen-ranking
+                section.resumen-bloque
+                  h3 Vehículos frecuentes
+                  #listaVehiculosFrecuentes.resumen-ranking
+
+          section.tabpanel#tab-reportes
+            .reportes-controles
+              .reportes-categorias(role="tablist" aria-label="Categorías de reportes")
+                button.reporte-chip.activo#categoriaAccesos(type="button" role="tab" aria-selected="true" aria-controls="opcionesReporte" data-categoria-reporte="accesos") Accesos
+                button.reporte-chip#categoriaEspacios(type="button" role="tab" aria-selected="false" aria-controls="opcionesReporte" data-categoria-reporte="espacios" tabindex="-1") Espacios
+                button.reporte-chip#categoriaSeguridad(type="button" role="tab" aria-selected="false" aria-controls="opcionesReporte" data-categoria-reporte="seguridad" tabindex="-1") Seguridad
+                button.reporte-chip#categoriaClientas(type="button" role="tab" aria-selected="false" aria-controls="opcionesReporte" data-categoria-reporte="clientas" tabindex="-1") Clientas
+                button.reporte-chip#categoriaRoles(type="button" role="tab" aria-selected="false" aria-controls="opcionesReporte" data-categoria-reporte="roles" tabindex="-1") Roles y permisos
+              #opcionesReporte.reportes-opciones(role="tabpanel" aria-labelledby="categoriaAccesos")
+              select#selReporte.reporte-select-accesible(aria-label="Seleccionar reporte")
+                option(value="clientas") Clientas
+                option(value="roles") Roles y permisos
+                option(value="permisos-usuarios") Permisos por usuario
+                option(value="vehiculos") Vehículos
+                option(value="entradas") Entradas
+                option(value="salidas") Salidas
+                option(value="incidencias") Incidencias
+                option(value="alertas") Alertas de seguridad
+                option(value="disponibilidad") Disponibilidad de celdas
+                option(value="restringidos-hoy") Restringidos hoy
+                option(value="celdas-ocupadas-por-dia") Celdas ocupadas por día
+                option(value="celdas-mas-usadas") Celdas más usadas
+                option(value="vehiculos-frecuentes") Vehículos frecuentes
+                option(value="horas-pico") Horas y días de mayor ocupación
+              .reportes-acciones
+                button#btnReporte.btn.btn--primary(type="button") Consultar reporte
+                button#btnImprimirReporte.btn.btn--outline(type="button" aria-label="Imprimir reporte consultado" disabled) Imprimir
+                button#btnDescargarCsv.btn.btn--outline(type="button" aria-label="Descargar reporte consultado en CSV" disabled) Descargar CSV
+            p#estadoReporte.msg(role="status" aria-live="polite")
+            h3#tituloReporte.reportes-titulo(hidden)
+            #t-reporte
+
+      section.tabpanel#tab-notificaciones
+        h2 Mis notificaciones
+        #t-notificaciones
+
+block scripts
+  script(src="/js/panel.js")

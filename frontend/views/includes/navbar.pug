@@ -1,0 +1,28 @@
+header.navbar(class=(pagina === 'inicio' ? 'navbar--hero' : ''))
+  .navbar__inner
+    a.brand(href="/" aria-label="Pinky Park, inicio")
+      img(src="/img/logo.png" alt="Logo Pinky Park")
+    button#menuBtn.navbar__toggle(type="button" aria-label="Abrir menú" aria-expanded="false")
+      svg.navbar__toggle-icon(aria-hidden="true" focusable="false" viewBox="0 0 24 24")
+        path.navbar__toggle-line.navbar__toggle-line--top(d="M3 6h18")
+        path.navbar__toggle-line.navbar__toggle-line--middle(d="M3 12h18")
+        path.navbar__toggle-line.navbar__toggle-line--bottom(d="M3 18h18")
+    nav#menu.navbar__menu
+      ul.navbar__links
+        li: a(href="/" class=(pagina === 'inicio' ? 'activo' : '')) Inicio
+        li: a(href="/quienes-somos" class=(pagina === 'quienes-somos' ? 'activo' : '')) Quiénes somos
+        li: a(href="/servicios" class=(pagina === 'servicios' ? 'activo' : '')) Servicios
+        li: a(href="/#tarifas") Tarifas
+        li: a(href="/contacto" class=(pagina === 'contacto' ? 'activo' : '')) Contacto
+      .navbar__auth
+        if usuario
+          .usuario-menu
+            button.usuario-menu__btn(type="button" aria-haspopup="true" aria-expanded="false")
+              span.usuario-menu__avatar(aria-hidden="true")= usuario.nombre.charAt(0).toUpperCase()
+              span.usuario-menu__nombre #{usuario.nombre.split(' ')[0]}
+              span.usuario-menu__flecha(aria-hidden="true") ▾
+            .usuario-menu__lista(role="menu")
+              a.usuario-menu__item(role="menuitem" href="/panel") #{usuario.rol === 'administradora' ? 'Ir al panel de administración' : 'Ir a mi panel'}
+              button#btnSalir.usuario-menu__item(type="button" role="menuitem") Cerrar sesión
+        else
+          a.btn.btn--login(href="/login") Login

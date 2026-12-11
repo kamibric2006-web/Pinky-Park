@@ -1,0 +1,48 @@
+extends layout
+
+block content
+  section.auth-pagina
+    .auth-tarjeta.auth-tarjeta--login.recuperacion-tarjeta
+      img.auth-logo(src="/img/logo.png" alt="Logo Pinky Park")
+      h1 Recuperar contraseña
+      p.auth-sub Sigue los pasos para volver a acceder a tu cuenta.
+      ol.recuperacion-pasos(aria-label="Pasos para recuperar la contraseña")
+        li#indicadorPasoCorreo(aria-current="step") 1. Correo
+        li#indicadorPasoClave 2. Nueva contraseña
+      section#pasoCorreo.recuperacion-paso(aria-labelledby="tituloPasoCorreo")
+        h2#tituloPasoCorreo Recupera el acceso
+        p.auth-sub Ingresa el correo asociado a tu cuenta. Si existe, recibirás instrucciones para continuar.
+        form#formSolicitarRecuperacion.formulario
+          label.campo(for="correoRecuperacion")
+            span.campo__etq Correo electrónico
+            .campo__caja
+              span.campo__icono.ic-mail(aria-hidden="true")
+              input#correoRecuperacion(type="email" name="correo" maxlength="100" required autocomplete="email")
+          button.btn.btn--pill(type="submit") Enviar instrucciones
+          p#mensajeSolicitud.msg(role="status" aria-live="polite")
+        div#tokenDesarrollo.recuperacion-desarrollo(hidden)
+          p Token de desarrollo (solo visible en este entorno):
+          code#tokenDesarrolloValor
+          button#continuarDesarrollo.btn.btn--pill(type="button") Continuar al paso 2
+      section#pasoNuevaClave.recuperacion-paso(aria-labelledby="tituloPasoClave" hidden)
+        h2#tituloPasoClave Define tu nueva contraseña
+        p.auth-sub El enlace es de un solo uso y vence en 15 minutos.
+        form#formRestablecerContrasena.formulario
+          input#tokenRecuperacion(type="hidden" name="token")
+          label.campo(for="contrasenaNueva")
+            span.campo__etq Nueva contraseña
+            .campo__caja
+              span.campo__icono.ic-lock(aria-hidden="true")
+              input#contrasenaNueva(type="password" name="contrasena_nueva" required minlength="12" maxlength="72" autocomplete="new-password" data-password-policy)
+              button.campo__ver(type="button" data-ver-clave aria-label="Mostrar u ocultar nueva contraseña")
+            small Usa al menos 12 caracteres, con mayúscula, minúscula, número y símbolo.
+          label.campo(for="confirmarContrasena")
+            span.campo__etq Confirma la nueva contraseña
+            .campo__caja
+              span.campo__icono.ic-lock(aria-hidden="true")
+              input#confirmarContrasena(type="password" name="contrasena_confirmacion" required maxlength="72" autocomplete="new-password" data-password-confirmation)
+              button.campo__ver(type="button" data-ver-clave aria-label="Mostrar u ocultar confirmación de contraseña")
+          button.btn.btn--pill(type="submit") Guardar contraseña
+        p#mensajeRestablecer.msg(role="status" aria-live="polite")
+        p.auth-enlace: button#volverPasoCorreo.recuperacion-enlace(type="button") Solicitar otro enlace
+      p.auth-enlace #[a(href="/login") Volver a iniciar sesión]

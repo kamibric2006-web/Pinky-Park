@@ -1,0 +1,219 @@
+extends layout
+
+block content
+  section.hero
+    .hero__panel
+    .hero__texto
+      p.hero__label Parqueadero exclusivo para mujeres
+      h1 Donde estacionar, también es sentirse segura
+    .hero__ubi
+      a(href="/contacto#ubicacion") Ubicación
+        span(aria-hidden="true") ➜
+    img.hero__auto(src="/img/hero-auto.png" alt="Auto rosado de Pinky Park junto a la barrera del parqueadero")
+
+  section.disp
+    .container
+      #disponibilidad.disp__caja
+        .disp__item
+          strong#statAuto –
+          span Celdas libres para autos
+        .disp__item
+          strong#statMoto –
+          span Celdas libres para motos
+        .disp__item
+          strong 24/7
+          span Vigilancia y monitoreo
+        p#disponibilidadMensaje.nota(role="status" hidden)
+
+  //- ---------- CARRUSEL (imágenes en /img/carrusel-1.jpg, carrusel-2.jpg, carrusel-3.jpg) ----------
+  section.carrusel-seccion
+    .container
+      .carrusel(data-carrusel aria-roledescription="carrusel" aria-label="Pinky Park")
+        .carrusel__marco
+          article.carrusel__slide.activa(data-slide="0")
+            img.carrusel__img(src="/img/carrusel-1.jpeg" alt="Parqueadero con columnas rosadas y celdas señalizadas")
+            .carrusel__texto
+              h2 Tu seguridad, nuestra prioridad
+              p Tu seguridad
+          article.carrusel__slide(data-slide="1")
+            img.carrusel__img(src="/img/carrusel-2.jpeg" alt="Amplio piso de parqueadero con señalización rosada" loading="lazy")
+            .carrusel__texto
+              h2 Hecho por mujeres, para mujeres
+              p Más que un parqueadero, un espacio creado para que te sientas segura
+          article.carrusel__slide(data-slide="2")
+            img.carrusel__img(src="/img/carrusel-3.jpeg" alt="Celdas de parqueo limpias frente a un muro rosado" loading="lazy")
+            .carrusel__texto
+              h2 Estaciona sin preocupación
+              p Estaciona, respira y sigue tu camino con seguridad
+        ol.carrusel__indicadores
+          li: button.carrusel__ind.activo(type="button" data-ir="0" aria-label="Ir a la diapositiva 1") 1. Tu seguridad
+          li: button.carrusel__ind(type="button" data-ir="1" aria-label="Ir a la diapositiva 2") 2. Nuestros servicios
+          li: button.carrusel__ind(type="button" data-ir="2" aria-label="Ir a la diapositiva 3") 3. Mejores tarifas
+
+  section.section.vehiculos-sec
+    .container
+      h2.titulo Parqueamos todo tipo de vehículos
+      .cards.cards--vehiculos
+        article.card.card--vehiculo
+          img.card__bg(src="/img/parqueadero1.jpeg" alt="Automóviles en el parqueadero")
+          .card__overlay
+            h3 Automóviles
+            p Sedanes, hatchback y vehículos compactos en celdas amplias y bien señalizadas.
+        article.card.card--vehiculo
+          img.card__bg(src="/img/parqueadero2.jpeg" alt="Camionetas y SUV en el parqueadero" loading="lazy")
+          .card__overlay
+            h3 Camionetas y SUV
+            p Espacios para vehículos de mayor tamaño, con acompañamiento del personal si lo necesitas.
+        article.card.card--vehiculo
+          img.card__bg(src="/img/parqueadero3.jpeg" alt="Motocicletas en el parqueadero" loading="lazy")
+          .card__overlay
+            h3 Motocicletas
+            p Zona exclusiva para motos, vigilada permanentemente.
+
+  section.section.section--alt
+    .container
+      h2.titulo Seguridad pensada para ti: servicios de nuestro Pinky
+      .seguridad-lazo(aria-hidden="true")
+        img(src="/img/lazo.jpg" alt="" width="440" height="320" loading="lazy")
+      .cards
+        .tarjeta-rosa
+          h3 Prestación de servicios las 24 horas
+        .tarjeta-rosa
+          h3 Espacios seguros y limpios
+        .tarjeta-rosa
+          h3 Tarifas accesibles
+
+  section.section.caracteristicas
+    .container
+      h2.titulo CARACTERÍSTICAS DEL PARQUEADERO
+      .carac__encabezado
+        .carac__intro
+          h3 Seguridad, comodidad y atención pensada para ti
+          p Conoce los beneficios que hacen de Pinky Park tu espacio seguro.
+        span.btn.btn--bienvenida.btn--decorativo(role="presentation") Bienvenidas a Pinky Park
+      .cards.cards--carac
+        article.carac
+          h3 Identidad verificada
+          small Control de acceso
+          p Todas las clientas son validadas por nuestro personal. Un espacio solo para mujeres.
+        article.carac
+          h3 Botón de ayuda
+          small Respuesta inmediata
+          p Desde tu cuenta puedes enviar una alerta al personal de seguridad en segundos.
+        article.carac
+          h3 Acompañamiento
+          small Asistencia personal
+          p Solicita que una operadora te acompañe hasta tu vehículo o hasta la salida.
+        article.carac
+          h3 Celdas especiales
+          small Acceso preferencial
+          p Zonas cerca de la entrada, techadas y reservadas para embarazadas o movilidad reducida.
+      .carac__banner PROTECCIÓN INTEGRAL Y ATENCIÓN PERSONALIZADA EN CADA VISITA
+      p.carac__nota * Todos los servicios están incluidos para nuestras clientas registradas en Pinky Park.
+
+  section.section.pub-flujo
+    .container
+      header.pub-flujo__encabezado
+        span.pub-flujo__sobrelinea Tu visita, paso a paso
+        h2.titulo Cómo funciona
+        p Sigue un proceso claro desde la reserva hasta tu salida.
+      ol.pub-flujo__lista(aria-label="Pasos para estacionar en Pinky Park")
+        li.pub-flujo__paso
+          span.pub-flujo__numero(aria-hidden="true") 1
+          h3 Reserva
+          p Agenda una celda desde tu cuenta y planifica tu llegada.
+        li.pub-flujo__paso
+          span.pub-flujo__numero(aria-hidden="true") 2
+          h3 Llegada
+          p El personal verifica tu identidad y la restricción de tu placa.
+        li.pub-flujo__paso
+          span.pub-flujo__numero(aria-hidden="true") 3
+          h3 Celda asignada
+          p Recibe un espacio disponible adecuado para tu vehículo.
+        li.pub-flujo__paso
+          span.pub-flujo__numero(aria-hidden="true") 4
+          h3 Pago
+          p Conoce el importe calculado según el tiempo y la tarifa vigente.
+        li.pub-flujo__paso
+          span.pub-flujo__numero(aria-hidden="true") 5
+          h3 Salida
+          p Se registra tu salida y la celda queda disponible nuevamente.
+
+  section#tarifas.section.trf-seccion
+    .container
+      .trf-encabezado.trf-anim(data-delay="0")
+        span.trf-pildora Tarifas claras y transparentes
+        h2.titulo.trf-titulo Tarifas
+        p.trf-subtitulo Estaciona con confianza en un espacio exclusivo para mujeres.
+      .trf-grid
+        article.trf-card.trf-anim(data-delay="120" aria-labelledby="tarifaAutosTitulo")
+          .trf-card__top
+            span.trf-card__ico(aria-hidden="true")
+              svg(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false")
+                path(d="M4 15.5h16l-1.6-6H5.6L4 15.5Z")
+                path(d="M5 15.5v2m14-2v2")
+                circle(cx="7" cy="17" r="1")
+                circle(cx="17" cy="17" r="1")
+            span.trf-card__etq Celdas amplias
+          h3#tarifaAutosTitulo Autos y camionetas
+          p.trf-card__desc Cobertura y monitoreo durante toda tu visita.
+          ul#tarifaListaAuto.trf-lista(aria-label="Tarifas para autos y camionetas" aria-live="polite" aria-busy="true")
+            li.trf-fila: span Cargando tarifas…
+          a.btn.btn--primary.trf-btn(href=(usuario ? '/panel' : '/registro'))
+            span Agendar celda
+            span.trf-btn__flecha(aria-hidden="true") →
+        article.trf-card.trf-anim(data-delay="240" aria-labelledby="tarifaMotosTitulo")
+          .trf-card__top
+            span.trf-card__ico(aria-hidden="true")
+              svg(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false")
+                circle(cx="6" cy="16.5" r="3")
+                circle(cx="18" cy="16.5" r="3")
+                path(d="m6 16.5 4-7h4l4 7m-6-4 3 4H9l-2-3m5-4h3")
+            span.trf-card__etq Zona exclusiva
+          h3#tarifaMotosTitulo Motos
+          p.trf-card__desc Espacio seguro y delimitado para tu motocicleta.
+          ul#tarifaListaMoto.trf-lista(aria-label="Tarifas para motos" aria-live="polite" aria-busy="true")
+            li.trf-fila: span Cargando tarifas…
+          a.btn.btn--primary.trf-btn(href=(usuario ? '/panel' : '/registro'))
+            span Agendar celda
+            span.trf-btn__flecha(aria-hidden="true") →
+      aside.trf-banner.trf-anim(data-delay="360" aria-label="Condiciones y beneficios de tarifas")
+        .trf-banner__texto
+          strong Beneficios y condiciones:
+          p.nota.trf-nota Se cobra por tiempo de permanencia. Aplica pico y placa según el día. Descuentos para miembros y para mujeres embarazadas o con movilidad reducida.
+      section.pub-tarifas-detalle.trf-anim(data-delay="480" aria-labelledby="tarifasDetalleTitulo")
+        header.pub-tarifas-detalle__encabezado
+          span.pub-flujo__sobrelinea Consulta por vehículo
+          h3#tarifasDetalleTitulo Tarifas vigentes
+          p El detalle se actualiza con las tarifas publicadas para cada tipo de vehículo.
+        #tarifasLista.pub-tarifas(data-tarifas-publicas)
+          .pub-tarifas__pestanas(role="tablist" aria-label="Consultar tarifas por tipo de vehículo")
+            button#tarifaTabAuto.pub-tarifas__pestana(type="button" role="tab" aria-selected="true" aria-controls="tarifaPanel" tabindex="0" data-tipo-tarifa="auto") Auto
+            button#tarifaTabMoto.pub-tarifas__pestana(type="button" role="tab" aria-selected="false" aria-controls="tarifaPanel" tabindex="-1" data-tipo-tarifa="moto") Moto
+            button#tarifaTabBicicleta.pub-tarifas__pestana(type="button" role="tab" aria-selected="false" aria-controls="tarifaPanel" tabindex="-1" data-tipo-tarifa="bicicleta") Bicicleta
+          #tarifaPanel.pub-tarifas__panel(role="tabpanel" aria-labelledby="tarifaTabAuto" tabindex="0")
+            p#estadoTarifas.pub-tarifas__estado(role="status" aria-live="polite") Cargando tarifas…
+            #tablaTarifas.pub-tarifas__tabla-contenedor
+
+  section.section.pub-faq-seccion
+    .container
+      header.pub-faq__encabezado
+        span.pub-flujo__sobrelinea Resolvemos tus dudas
+        h2.titulo Preguntas frecuentes
+      .pub-faq
+        details.pub-faq__item
+          summary(aria-expanded="false") ¿Cómo funciona pico y placa?
+          p El sistema compara el último dígito numérico de tu placa con la restricción vigente del día. Si coincide, no permite el ingreso; consulta la restricción antes de llegar.
+        details.pub-faq__item
+          summary(aria-expanded="false") ¿Cuándo vence una reserva?
+          p La reserva tiene una hora de vigencia después de la hora agendada. Si no se utiliza en ese plazo, vence y el espacio vuelve a estar disponible.
+        details.pub-faq__item
+          summary(aria-expanded="false") ¿Hay seguridad las 24 horas?
+          p Sí. Hay monitoreo y atención del personal 24/7. Desde tu cuenta también puedes enviar una alerta o solicitar acompañamiento.
+        details.pub-faq__item
+          summary(aria-expanded="false") ¿Necesito verificar mi identidad?
+          p Sí. El personal verifica tu identidad antes de que puedas reservar; acércate con tu documento para completar la verificación.
+        details.pub-faq__item
+          summary(aria-expanded="false") ¿Cuándo aplica la tarifa nocturna?
+          p Se aplica si toda la permanencia ocurre entre las 7:00 p. m. y las 6:00 a. m., cuando esa tarifa está configurada. En otros casos se calcula con la tarifa vigente correspondiente.
+

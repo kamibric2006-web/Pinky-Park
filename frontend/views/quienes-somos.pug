@@ -1,0 +1,118 @@
+extends layout
+
+block content
+  section.qs-hero
+    .qs-hero__content
+      h1 Quiénes somos
+      p Un espacio pensado para la seguridad y la tranquilidad de las conductoras de la zona.
+    .qs-hero__stars(aria-hidden="true")
+      span.qs-hero__star.qs-hero__star--one
+      span.qs-hero__star.qs-hero__star--two
+      span.qs-hero__star.qs-hero__star--three
+    .qs-hero__divider(aria-hidden="true")
+      span.qs-hero__star.qs-hero__star--center
+    svg.qs-hero__wave(viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" focusable="false")
+      path(d="M0 19 C205 20 323 48 540 48 C765 48 967 7 1170 13 C1280 16 1365 25 1440 21 L1440 70 L0 70 Z")
+
+  section.qs-main
+    .qs-grid
+      article.qs-story
+        h2.qs-heading
+          span.qs-heading__star(aria-hidden="true")
+          span Nuestra historia
+        p Somos un centro de estacionamiento donde pensamos en la tranquilidad y bienestar de nuestras clientas.
+        p Pinky Park es un estacionamiento exclusivo para mujeres, ubicado en #{direccionParqueadero}. Nos dedicamos al cuidado de los vehículos de nuestras clientas y brindamos seguridad y espacios iluminados y monitoreados mientras el estacionamiento está en servicio.
+        p Nuestro estacionamiento no solo se dedica a la seguridad de los vehículos que entren a nuestro establecimiento sino que también busca que nuestras clientas se sientan seguras mientras transitan en nuestro parqueadero.
+        .qs-safety
+          svg.qs-safety__icon(viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false")
+            path(d="M24 4 40 10v12c0 10-6.8 17.4-16 22C14.8 39.4 8 32 8 22V10L24 4Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round")
+            path(d="M24 31s-8-4.8-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 32 21c0 5.2-8 10-8 10Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round")
+          .qs-safety__copy
+            p En Pinky Park, tu seguridad es nuestra prioridad.
+            span.qs-safety__side-rule(aria-hidden="true")
+            span.qs-safety__bottom-rule(aria-hidden="true")
+
+      article.qs-team
+        .qs-team__intro
+          .qs-team__copy
+            h2.qs-heading
+              span.qs-heading__star(aria-hidden="true")
+              span Nuestro equipo
+            p Contamos con un equipo comprometido y capacitado, listo para brindarte un servicio amable, eficiente y seguro.
+          .qs-team__decoration(aria-hidden="true")
+            svg(viewBox="0 0 160 110" fill="none" focusable="false")
+              g(stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round")
+                path(d="M22 34a10 10 0 0 1 10-10h70l27 15v28l-27 15H32a10 10 0 0 1-10-10V34Z" fill="#FCF5F9")
+                path(d="m101 24 28 15v28l-28 15")
+                circle(cx="122" cy="53" r="9" fill="#F3D6E5")
+                circle(cx="122" cy="53" r="4" fill="currentColor")
+                path(d="M63 81v9a8 8 0 0 0 8 8h20v7m-37 0h45")
+                path(d="M36 24v-5h53v5M36 80v4")
+            span.qs-team__star
+        ul.qs-areas
+          li.qs-area
+            span.qs-area__icon(aria-hidden="true")
+              svg(viewBox="0 0 32 32" fill="none" focusable="false")
+                circle(cx="16" cy="10" r="5" stroke="currentColor" stroke-width="1.8")
+                path(d="M6 27c.8-5.3 4.4-8 10-8s9.2 2.7 10 8H6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round")
+            p #[strong Administración:] Organiza el parqueadero, maneja el dinero y coordina al personal.
+          li.qs-area
+            span.qs-area__icon(aria-hidden="true")
+              svg(viewBox="0 0 32 32" fill="none" focusable="false")
+                circle(cx="11" cy="9" r="3" stroke="currentColor" stroke-width="1.8")
+                circle(cx="22" cy="9" r="3" stroke="currentColor" stroke-width="1.8")
+                path(d="M4 23v-3a6 6 0 0 1 12 0v3H4Zm12 0v-3a6 6 0 0 1 12 0v3h-5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round")
+                path(d="M3 27h26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round")
+            p #[strong Recepción y caja:] Atiende a las clientas, registra los vehículos y realiza los cobros.
+          li.qs-area
+            span.qs-area__icon(aria-hidden="true")
+              svg(viewBox="0 0 32 32" fill="none" focusable="false")
+                path(d="M5 22h22l-2-8a3 3 0 0 0-3-2H10a3 3 0 0 0-3 2l-2 8Zm1 0v5h4v-3h12v3h4v-5M9 18h.1M23 18h.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round")
+            p #[strong Logística y control de celdas:] Organiza los espacios y orienta a las conductoras para estacionar.
+          li.qs-area
+            span.qs-area__icon(aria-hidden="true")
+              svg(viewBox="0 0 32 32" fill="none" focusable="false")
+                path(d="M5 12h14a4 4 0 0 1 4 4v7H5v-6a5 5 0 0 1 5-5Zm18 4 5-3v13l-5-3m-11-5h.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round")
+                circle(cx="11" cy="18" r="1.7" fill="currentColor")
+            p #[strong Vigilancia y aseo:] Cuida la seguridad y mantiene limpias las instalaciones.
+    svg.qs-transition(viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" focusable="false")
+      path(d="M0 30C190 42 310 78 530 70S920 24 1120 36 1330 58 1440 38V110H0Z" fill="#F3D6E5")
+      path(d="M0 55C220 72 355 98 600 86S980 44 1170 56 1350 76 1440 60V110H0Z" fill="#E9BFD3" opacity=".38")
+  section.qs-values(aria-label="Misión, visión y valores de Pinky Park")
+    .qs-values__container
+      .qs-values__grid
+        article.qs-value
+          span.qs-value__star(aria-hidden="true")
+          span.qs-value__icon(aria-hidden="true")
+            svg(viewBox="0 0 48 48" fill="none" focusable="false")
+              path(d="M24 4 40 10v12c0 10-6.8 17.4-16 22C14.8 39.4 8 32 8 22V10L24 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round")
+              path(d="M24 31s-8-4.8-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 32 21c0 5.2-8 10-8 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round")
+          .qs-value__body
+            h2 Misión
+            span.qs-value__rule(aria-hidden="true")
+            p Brindar un servicio de parqueo seguro, cómodo y confiable, apoyado en tecnología para que cada clienta encuentre su celda con tranquilidad.
+        article.qs-value
+          span.qs-value__star(aria-hidden="true")
+          span.qs-value__icon(aria-hidden="true")
+            svg(viewBox="0 0 48 48" fill="none" focusable="false")
+              path(d="M4 24s7.2-12 20-12 20 12 20 12-7.2 12-20 12S4 24 4 24Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round")
+              circle(cx="24" cy="24" r="7" stroke="currentColor" stroke-width="2.2")
+              circle(cx="24" cy="24" r="2.5" fill="currentColor")
+          .qs-value__body
+            h2 Visión
+            span.qs-value__rule(aria-hidden="true")
+            p Ser el parqueadero de referencia de la zona por su seguridad, su atención y su gestión digital de punta a punta.
+        article.qs-value
+          span.qs-value__star(aria-hidden="true")
+          span.qs-value__icon(aria-hidden="true")
+            svg(viewBox="0 0 48 48" fill="none" focusable="false")
+              path(d="m24 5 18 19-18 19L6 24 24 5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round")
+              path(d="m6 24 18 3 18-3M24 5l-4 22m4-22 4 22m-8 0 8 16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round")
+          .qs-value__body
+            h2 Valores
+            span.qs-value__rule(aria-hidden="true")
+            p Seguridad, respeto, puntualidad y transparencia en cada servicio.
+    svg.qs-values__waves(viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true" focusable="false")
+      path(d="M0 54C180 8 330 63 510 77s300-38 474-45 287 38 456 53v135H0Z" fill="#F3D6E5")
+      path(d="M0 92c220-25 340 78 560 60s306-58 500-50 248 47 380 36v82H0Z" fill="#E9BFD3" opacity=".68")
+      path(d="M0 151c195-44 380 26 590 34s365-29 540-27 220 36 310 25v37H0Z" fill="#C17FA3" opacity=".18")

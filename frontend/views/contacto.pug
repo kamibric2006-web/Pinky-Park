@@ -1,0 +1,28 @@
+extends layout
+
+block content
+  section.page-head
+    .container
+      h1 Contacto
+      p Escríbenos, con gusto resolvemos tus dudas.
+  section#ubicacion.section.contacto-seccion
+    .container
+      .contacto-ubicacion
+        .ubicacion__caja
+          h2 Ubicación y horario
+          p #[strong Dirección:] #{direccionParqueadero}
+          if parq.telefono
+            p #[strong Teléfono:] #{parq.telefono}
+          p #[strong Atención:] 24/7
+        .ubicacion__mapa
+          iframe(src=mapaEmbedParqueadero title=("Mapa de Pinky Park en " + direccionParqueadero) loading="lazy" referrerpolicy="no-referrer-when-downgrade")
+      form.form.contacto-form(data-api="/api/publico/contacto")
+        h2 Envíanos un mensaje
+        label Nombre completo
+          input(type="text" name="nombre" minlength="2" maxlength="50" required)
+        label Correo electrónico
+          input(type="email" name="correo" minlength="5" maxlength="80" required)
+        label Mensaje
+          textarea(name="mensaje" rows="5" required maxlength="1000")
+        button.btn.btn--primary(type="submit") Enviar mensaje
+        p.msg(role="status")

@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  section.auth-pagina
+    .auth-tarjeta.auth-tarjeta--login
+      img.auth-logo(src="/img/logo.png" alt="Logo Pinky Park")
+      h1 Actualiza tu contraseña
+      p.auth-sub Para continuar, define una contraseña segura y confirma el cambio.
+      form.formulario(data-api="/api/auth/cambiar-contrasena" data-redirect="/panel")
+        label.campo
+          span.campo__etq Contraseña actual
+          .campo__caja
+            span.campo__icono.ic-lock
+            input(type="password" name="contrasena_actual" required maxlength="72" autocomplete="current-password")
+        label.campo
+          span.campo__etq Nueva contraseña
+          .campo__caja
+            span.campo__icono.ic-lock
+            input(type="password" name="contrasena_nueva" required minlength="12" maxlength="72" autocomplete="new-password" data-password-policy)
+        label.campo
+          span.campo__etq Confirmar nueva contraseña
+          .campo__caja
+            span.campo__icono.ic-lock
+            input(type="password" name="contrasena_confirmacion" required maxlength="72" autocomplete="new-password" data-password-confirmation)
+        small Usa al menos 12 caracteres, con mayúscula, minúscula, número y símbolo.
+        button.btn.btn--pill(type="submit") Guardar contraseña
+        p.msg(role="status")

@@ -1,0 +1,66 @@
+extends layout
+
+block content
+  section.auth-pagina
+    .auth-tarjeta.auth-tarjeta--registro
+      .auth-cabecera
+        img.auth-mono(src="/img/mono-registro.jpg" alt="" aria-hidden="true")
+      img.auth-logo(src="/img/logo.png" alt="Logo Pinky Park")
+      h1 Registro de cuentas
+      p.auth-sub Crea tu cuenta de clienta. Las cuentas del personal son creadas por la administración.
+      form.formulario.formulario--grid(data-api="/api/auth/registro" data-redirect="/login")
+        label.campo
+          span.campo__etq Tipo de documento:
+          .campo__caja
+            span.campo__icono.ic-id(aria-hidden="true")
+            select(name="tipo_documento" required)
+              option(value="CC") Cédula de ciudadanía
+              option(value="CE") Cédula de extranjería
+              option(value="PAS") Pasaporte
+          small.campo__ayuda Opciones válidas: CC, CE o PAS.
+        label.campo
+          span.campo__etq Número de documento:
+          .campo__caja
+            span.campo__icono.ic-id(aria-hidden="true")
+            input(type="text" name="documento" maxlength="20" required autocomplete="off")
+          small.campo__ayuda Máximo 20 caracteres.
+        label.campo.campo--ancho
+          span.campo__etq Nombre completo:
+          .campo__caja
+            span.campo__icono.ic-user(aria-hidden="true")
+            input(type="text" name="nombre" minlength="2" maxlength="100" required autocomplete="name")
+          small.campo__ayuda Entre 2 y 100 caracteres.
+        label.campo
+          span.campo__etq Teléfono:
+          .campo__caja
+            span.campo__icono.ic-phone(aria-hidden="true")
+            input(type="tel" name="telefono" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" required autocomplete="tel")
+          small.campo__ayuda 10 dígitos numéricos.
+        label.campo
+          span.campo__etq Correo electrónico:
+          .campo__caja
+            span.campo__icono.ic-mail(aria-hidden="true")
+            input(type="email" name="correo" maxlength="100" required autocomplete="email")
+          small.campo__ayuda Máximo 100 caracteres; debe tener formato de correo electrónico.
+        label.campo
+          span.campo__etq Contraseña:
+          .campo__caja
+            span.campo__icono.ic-lock(aria-hidden="true")
+            input(type="password" name="contrasena" minlength="12" maxlength="72" required autocomplete="new-password" data-password-policy)
+          small.campo__ayuda Mínimo 12 y máximo 72 caracteres, con mayúscula, minúscula, número y carácter especial.
+        label.campo
+          span.campo__etq Confirmar contraseña:
+          .campo__caja
+            span.campo__icono.ic-lock(aria-hidden="true")
+            input(type="password" name="contrasena_confirmacion" maxlength="72" required autocomplete="new-password" data-password-confirmation)
+          small.campo__ayuda Máximo 72 caracteres; debe coincidir con la contraseña.
+        .formulario__consentimientos
+          label.formulario__check
+            input(type="checkbox" name="confirmacion_mujer" required)
+            span Confirmo que soy mujer y entiendo que Pinky Park es un servicio exclusivo para mujeres.
+          label.formulario__check
+            input(type="checkbox" name="acepta_terminos" required)
+            span He leído y acepto los términos y condiciones del servicio de Pinky Park.
+        button.btn.btn--pill.formulario__acciones(type="submit") Crear cuenta
+        p.msg.formulario__acciones(role="status")
+      p.auth-enlace ¿Ya tienes una cuenta? #[a(href="/login") Inicia sesión]

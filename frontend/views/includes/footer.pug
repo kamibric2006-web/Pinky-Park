@@ -1,0 +1,38 @@
+footer.footer
+  .container.footer__grid
+    div
+      a.brand(href="/")
+        img(src="/img/logo-sin-fondo.png" alt="Logo Pinky Park")
+      p Parqueadero exclusivo para mujeres. Un lugar donde estacionar también es sentirse segura.
+    div
+      h4 Navegación
+      ul
+        li: a(href="/") Inicio
+        li: a(href="/quienes-somos") Quiénes somos
+        li: a(href="/servicios") Servicios
+        li: a(href="/contacto") Contacto
+    if pagina === 'contacto'
+      div
+        h4 Contacto
+        ul
+          li: a(href="#ubicacion") Ubicación y horario
+    else
+      div
+        h4 Contacto
+        ul
+          li  #{direccionParqueadero}
+          if parq.telefono
+            li  #{parq.telefono}
+          li Atención 24/7
+    div
+      h4 Síguenos
+      .social
+        a.social__link.social--fb(href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook")
+          span.social__ico(aria-hidden="true")
+        a.social__link.social--ig(href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram")
+          span.social__ico(aria-hidden="true")
+        a.social__link.social--wa(href=("https://wa.me/57" + (parq.telefono || '')) target="_blank" rel="noopener" aria-label="WhatsApp")
+          span.social__ico(aria-hidden="true")
+        a.social__link.social--tk(href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok")
+          span.social__ico(aria-hidden="true")
+  .footer__copy #{new Date().getFullYear()} Pinky Park · Softpark. Todos los derechos reservados.

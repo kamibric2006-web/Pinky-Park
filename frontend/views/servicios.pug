@@ -1,0 +1,129 @@
+extends layout
+
+block content
+  section.qs-hero.srv-hero
+    .qs-hero__art.srv-hero__art(aria-hidden="true")
+      svg(viewBox="0 0 760 250" preserveAspectRatio="xMidYMid slice" focusable="false")
+        g(fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round")
+          path.srv-parking__ground(d="M30 218C180 205 310 225 440 216S650 208 750 218")
+          g.srv-parking__building
+            path(d="M218 105 255 78h438l40 27")
+            path(d="M230 105h490v109")
+            path(d="M252 105v109m155-109v109m155-109v109m155-109v109")
+            path(d="M220 214h500M255 120h462")
+          g.srv-parking__sign
+            path(d="M97 70h82v104H97z" fill="#FCF5F9")
+            path(d="M138 174v39m-20 0h40")
+            text.srv-parking__letter(x="138" y="147" text-anchor="middle" font-size="61" font-family="Arial, sans-serif" font-weight="700") P
+          g.srv-parking__cars
+            path(d="M272 177h112l-5-21-21-6-17-19h-30l-18 19-16 4-5 23Z" fill="#FCF5F9")
+            path(d="m293 150 18-19h28l17 19m-55 2h56")
+            circle(cx="295" cy="177" r="9" fill="#E9BFD3")
+            circle(cx="362" cy="177" r="9" fill="#E9BFD3")
+            path(d="M448 177h112l-5-21-21-6-17-19h-30l-18 19-16 4-5 23Z" fill="#FCF5F9")
+            path(d="m469 150 18-19h28l17 19m-55 2h56")
+            circle(cx="471" cy="177" r="9" fill="#E9BFD3")
+            circle(cx="538" cy="177" r="9" fill="#E9BFD3")
+    .qs-hero__content
+      h1 Servicios
+      p Todo lo que necesitas para estacionar con tranquilidad.
+    .qs-hero__stars(aria-hidden="true")
+      span.qs-hero__star.qs-hero__star--one
+      span.qs-hero__star.qs-hero__star--two
+      span.qs-hero__star.qs-hero__star--three
+    .qs-hero__divider(aria-hidden="true")
+      span.qs-hero__star.qs-hero__star--center
+    svg.qs-hero__wave(viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" focusable="false")
+      path(d="M0 19 C205 20 323 48 540 48 C765 48 967 7 1170 13 C1280 16 1365 25 1440 21 L1440 70 L0 70 Z")
+  section.section.srv-seccion
+    .container.srv-layout
+      .srv-principal
+        .srv-filtros
+          label.srv-filtros__titulo(for="srv-filtro") Filtrar por categoría
+          .srv-filtros__control
+            select#srv-filtro.srv-filtros__select(name="categoria")
+              option(value="todos") Todos los servicios
+              option(value="acceso") Parqueo y reservas
+              option(value="seguridad") Seguridad y acompañamiento
+              option(value="comodidad") Pagos y atención
+              option(value="24-7") Disponible 24/7
+              option(value="app") Desde tu cuenta
+        .srv-barra
+          span.srv-barra__conteo Mostrando 6 servicios de Pinky Park
+          span.srv-barra__ruta Inicio / Servicios
+        .srv-grid
+          article.srv-card(data-cat="acceso 24-7")
+            .srv-card__portada
+              img(src="/img/servicios1.jpeg" alt="Parqueo por horas")
+              span.srv-badge 24/7
+            .srv-card__cuerpo
+              span.srv-card__icono(aria-hidden="true")
+              h3 Parqueo por horas
+              p Estaciona por el tiempo que necesites. Cobramos por hora o fracción.
+          article.srv-card(data-cat="acceso app")
+            .srv-card__portada
+              img(src="/img/servicios2.jpeg" alt="Agendamiento de celdas" loading="lazy")
+              span.srv-badge Reserva previa
+            .srv-card__cuerpo
+              span.srv-card__icono(aria-hidden="true")
+              h3 Agendamiento de celdas
+              p Reserva tu celda desde tu cuenta y llega con tu espacio asegurado.
+          article.srv-card(data-cat="seguridad 24-7")
+            .srv-card__portada
+              img(src="/img/servicios3.jpeg" alt="Custodia y monitoreo" loading="lazy")
+              span.srv-badge Vigilancia
+            .srv-card__cuerpo
+              span.srv-card__icono(aria-hidden="true")
+              h3 Custodia y monitoreo
+              p Cámaras y personal de vigilancia durante toda tu estadía. Aceptamos autos, camionetas y motos.
+          article.srv-card(data-cat="seguridad 24-7")
+            .srv-card__portada
+              img(src="/img/servicios4.jpeg" alt="Acompañamiento" loading="lazy")
+              span.srv-badge Exclusivo mujeres
+            .srv-card__cuerpo
+              span.srv-card__icono(aria-hidden="true")
+              h3 Acompañamiento
+              p Una operadora te acompaña hasta tu vehículo o hasta la salida.
+          article.srv-card(data-cat="tarifas comodidad")
+            .srv-card__portada
+              img(src="/img/servicios5.jpeg" alt="Tarifas según permanencia" loading="lazy")
+              span.srv-badge Tarifas claras
+            .srv-card__cuerpo
+              span.srv-card__icono(aria-hidden="true")
+              h3 Tarifa por permanencia
+              p El importe se calcula según el tipo de vehículo y el tiempo de permanencia.
+          article.srv-card(data-cat="seguridad app")
+            .srv-card__portada
+              img(src="/img/servicios6.jpg" alt="Botón de ayuda" loading="lazy")
+              span.srv-badge Alerta rápida
+            .srv-card__cuerpo
+              span.srv-card__icono(aria-hidden="true")
+              h3 Botón de ayuda
+              p Envía una alerta al personal de seguridad desde tu cuenta.
+  section.section.section--alt.srv-cierre
+    .container.centro.srv-cierre__caja
+      span.srv-cierre__badge Comodidad en cada llegada
+      h2 Espacios pensados para cada momento
+      p.srv-cierre__texto Celdas amplias, zonas techadas y espacios preferenciales cerca de la entrada para embarazadas o movilidad reducida.
+      .srv-cierre__acciones
+        a.btn.btn--primary.btn--lg(href="/tarifas") Consultar tarifas
+        a.btn.btn--outline.btn--lg(href="/quienes-somos") Conoce Pinky Park
+  script.
+    (function(){
+      var filtro=document.querySelector('#srv-filtro');
+      var cards=document.querySelectorAll('.srv-card');
+      var conteo=document.querySelector('.srv-barra__conteo');
+      if(filtro){
+        filtro.addEventListener('change',function(){
+          var f=filtro.value;
+          var visibles=0;
+          cards.forEach(function(c){
+            var cats=(c.getAttribute('data-cat')||'').split(' ');
+            var mostrar=(f==='todos'||cats.indexOf(f)!==-1);
+            c.style.display=mostrar?'flex':'none';
+            if(mostrar)visibles++;
+          });
+          if(conteo)conteo.textContent='Mostrando '+visibles+' '+(visibles===1?'servicio':'servicios')+' de Pinky Park';
+        });
+      }
+    })();
